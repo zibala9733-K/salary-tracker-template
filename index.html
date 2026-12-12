@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="薪資與帳務模板 (1-12月)">
+<title>個人薪資與帳務管理模板（1-12月）</title>
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --card: #ffffff;
+    --ink: #17202a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --brand: #1e4e79;
+    --brand-soft: #e8f1f8;
+    --accent: #0f766e;
+    --run: #15803d;
+    --run-hover: #166534;
+    --auto-bg: #eefaf3;
+    --auto-border: #86efac;
+    --danger: #b91c1c;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    padding-bottom: 64px;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .title-edit {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--brand);
+    border: 1px dashed transparent;
+    background: transparent;
+    padding: 2px 4px;
+    border-radius: 6px;
+    width: 260px;
+  }
+  .title-edit:hover, .title-edit:focus {
+    border-color: var(--brand);
+    background: #fff;
+    outline: none;
+  }
+  .title-group p {
+    margin: 0;
+    padding-left: 4px;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  button {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  button:active { transform: scale(0.98); }
+  button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    transform: none;
+  }
+  button.primary {
+    background: var(--brand);
+    color: #fff;
+    border-color: var(--brand);
+  }
+  button.run-btn {
+    background: var(--run);
+    color: #fff;
+    border-color: var(--run);
+    font-size: 0.94rem;
+    padding: 10px 16px;
+    box-shadow: 0 2px 8px rgba(21, 128, 61, 0.25);
+  }
+  button.run-btn:hover { background: var(--run-hover); }
+  button.col-run-btn {
+    background: var(--run);
+    color: #fff;
+    border: none;
+    padding: 6px 8px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    width: 100%;
+    max-width: 96px;
+  }
+  button.col-clear-btn {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    padding: 4px 6px;
+    border-radius: 7px;
+    font-size: 0.72rem;
+    margin-top: 4px;
+    width: 100%;
+    max-width: 96px;
+  }
+  button.active-privacy {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  button.danger-btn {
+    color: var(--danger);
+    border-color: #fecaca;
+    background: #fef2f2;
+    padding: 4px 8px;
+    font-size: 0.78rem;
+  }
+  select, input[type="text"], input[type="number"] {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: var(--ink);
+    padding: 7px 10px;
+    border-radius: 9px;
+    font-size: 0.88rem;
+  }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+  select:focus, input:focus {
+    outline: 2px solid var(--brand);
+    border-color: var(--brand);
+  }
+  main {
+    max-width: 1380px;
+    margin: 16px auto 0;
+    padding: 0 14px;
+  }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    flex: 1;
+    min-width: 160px;
+    max-width: 260px;
+    padding: 10px 14px;
+    text-align: center;
+    border-radius: 12px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    font-weight: 700;
+  }
+  .tab-btn.active {
+    background: var(--brand-soft);
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    margin-bottom: 14px;
+  }
+  .run-banner {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .defaults-bar {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.85rem;
+  }
+  .default-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+  .default-tag.set {
+    background: var(--auto-bg);
+    border-color: var(--auto-border);
+    color: #166534;
+  }
+  .toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .toolbar-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1120px;
+  }
+  th, td {
+    border-bottom: 1px solid var(--line);
+    padding: 8px 6px;
+    vertical-align: middle;
+  }
+  th {
+    background: var(--brand);
+    color: #fff;
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-align: center;
+    min-width: 96px;
+  }
+  th:first-child, td:first-child {
+    text-align: left;
+    font-weight: 600;
+    position: sticky;
+    left: 0;
+    background: inherit;
+    z-index: 2;
+    min-width: 225px;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  tbody tr:nth-child(even) { background: #f8fafc; }
+  tbody tr:nth-child(odd) { background: #ffffff; }
+  tr.highlight-row {
+    background: #e6f0fa !important;
+    font-weight: 700;
+  }
+  tr.highlight-row td {
+    border-top: 1.5px solid var(--brand);
+    border-bottom: 2px double var(--brand);
+    color: var(--brand);
+  }
+  tr.action-row {
+    background: #f8fafc !important;
+  }
+  .item-cell-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .drag-handle {
+    cursor: grab;
+    color: #94a3b8;
+    font-size: 1.05rem;
+    user-select: none;
+    padding: 2px 5px;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .drag-handle:hover {
+    color: var(--brand);
+    background: #e2e8f0;
+  }
+  .drag-handle:active {
+    cursor: grabbing;
+  }
+  .badge {
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .badge-salary { background: #dcfce7; color: #166534; }
+  .badge-memo { background: #f1f5f9; color: #475569; }
+  .badge-account { background: #e0f2fe; color: #075985; }
+  .status-pill {
+    display: inline-block;
+    font-size: 0.68rem;
+    padding: 1px 5px;
+    border-radius: 999px;
+    margin-top: 2px;
+  }
+  .status-done { background: #dcfce7; color: #166534; }
+  .status-wait { background: rgba(255,255,255,0.2); color: #e2e8f0; }
+  .num-cell {
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    min-width: 96px;
+  }
+  .neg { color: var(--danger); }
+  .num-input {
+    width: 88px;
+    padding: 5px 6px;
+    font-size: 15px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .num-input.auto-filled {
+    background: var(--auto-bg);
+    border-color: var(--auto-border);
+  }
+  /* Privacy modes */
+  body.privacy-dots .secret:not(.peek) .shown-val { display: none; }
+  body.privacy-dots .secret:not(.peek)::after {
+    content: "••••";
+    letter-spacing: 2px;
+    color: #475569;
+  }
+  body.privacy-blur .secret:not(.peek) .shown-val {
+    filter: blur(7px);
+    user-select: none;
+  }
+  .hint {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin: 10px 0 0;
+    line-height: 1.55;
+  }
+  .config-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 14px;
+  }
+  .config-box {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    background: #f8fafc;
+  }
+  .config-box h3 {
+    margin: 0 0 10px;
+    font-size: 0.98rem;
+    color: var(--brand);
+  }
+  .list-chip-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .list-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    transition: background 0.12s ease, opacity 0.12s ease;
+  }
+  .list-chip.dragging {
+    opacity: 0.45;
+    background: #dbeafe;
+  }
+  .list-chip.drag-over {
+    outline: 2px dashed var(--brand);
+    outline-offset: -2px;
+    background: #f0f9ff;
+  }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e293b;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    z-index: 50;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+  .toast.show { opacity: 1; }
+  .hidden { display: none; }
+</style>
+</head>
+<body class="privacy-dots">
+<header>
+  <div class="title-group">
+    <input id="appTitleInput" class="title-edit" type="text" value="個人薪資與帳務模板（1-12月）" aria-label="自訂標題">
+    <p>預設 1–12 個月 • 支援自動排序與自訂項目拖曳調整 • 自動儲存</p>
+  </div>
+  <div class="controls">
+    <button id="togglePrivacyBtn" class="active-privacy" type="button">🔒 數字已隱藏（按 H 切換）</button>
+    <select id="privacyModeSelect" aria-label="防窺模式">
+      <option value="dots">圓點遮蔽 (••••)</option>
+      <option value="blur">模糊防窺</option>
+    </select>
+    <button id="exportJsonBtn" type="button">匯出備份</button>
+    <button id="importJsonBtn" type="button">匯入資料</button>
+    <input id="importFileInput" type="file" accept=".json" class="hidden">
+  </div>
+</header>
+
+<main>
+  <div class="tabs">
+    <button id="tabSalaryBtn" class="tab-btn active" type="button">1. 薪資與戶頭帳務（1–12月）</button>
+    <button id="tabConfigBtn" class="tab-btn" type="button">2. 自訂項目與月份</button>
+  </div>
+
+  <!-- Tab 1: Salary & Account -->
+  <section id="salarySection" class="card">
+    <div class="run-banner">
+      <div class="toolbar-group">
+        <button id="runAllFilledBtn" class="run-btn" type="button">▶ 開始計算（只算已填數據的月份）</button>
+        <select id="targetMonthSelect" aria-label="選擇要單獨計算的月份"></select>
+        <button id="calcSelectedBtn" class="primary" type="button">計算指定月份</button>
+      </div>
+      <div class="toolbar-group">
+        <select id="autoSortSelect" aria-label="自動調整項目順序">
+          <option value="standard">標準排序：加項（正數）在上 → 扣項（負數）在下</option>
+          <option value="amount_desc">依金額排序：由大到小（加項到扣項）</option>
+          <option value="filled_first">依填寫狀態：有填寫數據的項目排最上面</option>
+          <option value="name_asc">依項目名稱筆畫／字母排序</option>
+        </select>
+        <button id="autoSortBtn" type="button">⇅ 自動調整項目順序</button>
+      </div>
+    </div>
+
+    <div class="defaults-bar">
+      <div class="toolbar-group">
+        <span style="font-weight:700; color:var(--brand);">自動延用預設值：</span>
+        <span id="baseDefaultBadge" class="default-tag">底薪：尚未輸入</span>
+        <span id="insDefaultBadge" class="default-tag">勞保＋健保：尚未輸入</span>
+      </div>
+      <div class="toolbar-group">
+        <button id="reapplyDefaultsBtn" type="button">套用／重整預設值至空白月份</button>
+        <button id="clearDefaultsBtn" class="danger-btn" type="button" style="padding:6px 10px; font-size:0.8rem;">重設預設值</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table id="salaryTable">
+        <thead id="salaryHead"></thead>
+        <tbody id="salaryBody"></tbody>
+      </table>
+    </div>
+    <p class="hint">
+      • <strong>調整項目順序</strong>：可直接使用上方<strong>「⇅ 自動調整項目順序」</strong>一鍵整理，或切換至<strong>「2. 自訂項目與月份」</strong>分頁透過拖曳把手 <code>⋮⋮</code> 微調順序（調整順序完全不影響計算結果）。<br>
+      • <strong>自動延用與計算</strong>：首次輸入「底薪＋固定津貼」或「勞保費＋健保費（應扣）」會自動延用至後續月份（淺綠底色）；填好後按<strong>「▶ 開始計算」</strong>或各欄位下方<strong>「▶ 計算本月」</strong>即可結算。
+    </p>
+  </section>
+
+  <!-- Tab 2: Custom Items & Months -->
+  <section id="configSection" class="card hidden">
+    <div class="toolbar-actions">
+      <div class="toolbar-group">
+        <button id="loadSampleBtn" type="button">載入範例數據體驗</button>
+        <button id="resetBlankBtn" class="danger-btn" type="button" style="padding:8px 12px; font-size:0.86rem;">清空為 1–12 月空白模板</button>
+      </div>
+      <span style="font-size:0.82rem; color:var(--muted);">按住項目左側 <code>⋮⋮</code> 拖曳把手即可調整同性質項目的先後順序</span>
+    </div>
+
+    <div class="config-grid">
+      <div class="config-box">
+        <h3>月份欄位管理（預設 1–12 個月）</h3>
+        <div class="toolbar-group">
+          <input id="newMonthInput" type="text" placeholder="輸入新月份 (如 13月 或 116年1月)" style="flex:1;">
+          <button id="addMonthBtn" class="primary" type="button">新增月份</button>
+        </div>
+        <div id="monthList" class="list-chip-wrap"></div>
+      </div>
+
+      <div class="config-box">
+        <h3>自訂收支／記錄項目（拖曳 ⋮⋮ 可微調順序）</h3>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <input id="newItemLabelInput" type="text" placeholder="項目名稱 (如：全勤獎金、台新卡費)">
+          <select id="newItemTypeSelect">
+            <option value="salary">薪資加項／扣項（計入「實際領取金額」）</option>
+            <option value="memo">純記錄項目（如信用卡費，不計入實領與結餘）</option>
+            <option value="account">戶頭異動（如提領／轉入，計入「戶頭結餘」）</option>
+          </select>
+          <input id="newItemDefaultInput" type="number" inputmode="decimal" placeholder="未來新增月份的預設值（選填，如 30000 或 -1200）">
+          <button id="addItemBtn" class="primary" type="button">新增項目</button>
+        </div>
+        <div id="itemList" class="list-chip-wrap"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const STORAGE_KEY = "custom_salary_template_v7_12m";
+const DEFAULT_12_MONTHS = [
+  "1月", "2月", "3月", "4月", "5月", "6月",
+  "7月", "8月", "9月", "10月", "11月", "12月"
+];
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+function buildEmptyValuesAndComputed(months, items) {
+  const values = {};
+  const computed = {};
+  months.forEach(m => {
+    values[m] = { carryOver: null };
+    items.forEach(it => {
+      values[m][it.id] = null;
+    });
+    computed[m] = { calculated: false, actualPay: null, balance: null };
+  });
+  return { values, computed };
+}
+
+function createBlankState() {
+  const months = [...DEFAULT_12_MONTHS];
+  const items = [
+    { id: "base", label: "底薪＋固定津貼", type: "salary", defaultVal: null },
+    { id: "overtime", label: "加班費", type: "salary", defaultVal: null },
+    { id: "bonus", label: "績效／個人獎金", type: "salary", defaultVal: null },
+    { id: "insurance", label: "勞保費＋健保費（應扣）", type: "salary", defaultVal: null },
+    { id: "staffShop", label: "員工購物／代扣款（應扣）", type: "salary", defaultVal: null },
+    { id: "card1", label: "信用卡費 A（記錄用）", type: "memo", defaultVal: null },
+    { id: "withdraw", label: "發薪後提領金額", type: "account", defaultVal: null }
+  ];
+  const { values, computed } = buildEmptyValuesAndComputed(months, items);
+  return {
+    appTitle: "個人薪資與帳務模板（1-12月）",
+    privacyHidden: true,
+    privacyMode: "dots",
+    months,
+    items,
+    autoDefaults: { base: null, insurance: null },
+    autoFilledCells: {},
+    values,
+    computed
+  };
+}
+
+function createSampleState() {
+  const s = createBlankState();
+  s.appTitle = "個人薪資與帳務模板（1-12月範例）";
+  s.autoDefaults = { base: 36000, insurance: -1228 };
+  s.values["1月"] = { carryOver: 2424, base: 36000, overtime: 1200, bonus: 0, insurance: -1228, staffShop: -1500, card1: -8000, withdraw: -15000 };
+  s.values["2月"] = { carryOver: null, base: 36000, overtime: 800, bonus: 0, insurance: -1228, staffShop: null, card1: -5000, withdraw: -15000 };
+  s.autoFilledCells["2月"] = { base: true, insurance: true };
+  for (let i = 2; i < s.months.length; i++) {
+    const m = s.months[i];
+    s.values[m].base = 36000;
+    s.values[m].insurance = -1228;
+    s.autoFilledCells[m] = { base: true, insurance: true };
+  }
+  s.computed["1月"] = { calculated: true, actualPay: 34472, balance: 21896 };
+  return s;
+}
+
+let state = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("custom_salary_template_v6_12m");
+    if (!raw) return createBlankState();
+    const base = createBlankState();
+    const parsed = JSON.parse(raw);
+    return {
+      ...base,
+      ...parsed,
+      autoDefaults: { ...base.autoDefaults, ...(parsed.autoDefaults || {}) },
+      autoFilledCells: parsed.autoFilledCells || {}
+    };
+  } catch {
+    return createBlankState();
+  }
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function fmtInt(val) {
+  if (val === null || val === undefined || val === "") return "";
+  const n = Number(val);
+  if (Number.isNaN(n)) return "";
+  return n.toLocaleString("zh-Hant", { maximumFractionDigits: 0 });
+}
+
+function renderSecretSpan(text, isNeg) {
+  const cls = isNeg ? "shown-val neg" : "shown-val";
+  return `<span class="secret" title="點擊可單格顯示/隱藏"><span class="${cls}">${text}</span></span>`;
+}
+
+function updateDefaultsBadges() {
+  const bBadge = document.getElementById("baseDefaultBadge");
+  const iBadge = document.getElementById("insDefaultBadge");
+
+  if (state.autoDefaults.base !== null && state.autoDefaults.base !== undefined) {
+    bBadge.textContent = `底薪預設：${fmtInt(state.autoDefaults.base)}`;
+    bBadge.classList.add("set");
+  } else {
+    bBadge.textContent = "底薪預設：尚未輸入";
+    bBadge.classList.remove("set");
+  }
+
+  if (state.autoDefaults.insurance !== null && state.autoDefaults.insurance !== undefined) {
+    iBadge.textContent = `勞保＋健保預設：${fmtInt(state.autoDefaults.insurance)}`;
+    iBadge.classList.add("set");
+  } else {
+    iBadge.textContent = "勞保＋健保預設：尚未輸入";
+    iBadge.classList.remove("set");
+  }
+}
+
+function propagateAutoDefault(key, newVal, sourceMonth) {
+  if (key !== "base" && key !== "insurance") return;
+  if (newVal === null || newVal === undefined || Number.isNaN(Number(newVal))) return;
+
+  const numVal = Number(newVal);
+  if (state.autoDefaults[key] === null || state.autoDefaults[key] === undefined) {
+    state.autoDefaults[key] = numVal;
+  } else if (sourceMonth) {
+    state.autoDefaults[key] = numVal;
+  }
+
+  const targetDefault = state.autoDefaults[key];
+  let filledCount = 0;
+
+  state.months.forEach(m => {
+    if (m === sourceMonth) return;
+    if (!state.values[m]) state.values[m] = {};
+    if (!state.autoFilledCells[m]) state.autoFilledCells[m] = {};
+    const cur = state.values[m][key];
+    const isEmpty = cur === null || cur === undefined || cur === "";
+    const wasAuto = !!state.autoFilledCells[m][key];
+
+    if (isEmpty || wasAuto) {
+      state.values[m][key] = targetDefault;
+      state.autoFilledCells[m][key] = true;
+      filledCount++;
+    }
+  });
+
+  if (filledCount > 0) {
+    const label = key === "base" ? "底薪" : "勞保＋健保";
+    showToast(`已將「${label}」預設值（${fmtInt(targetDefault)}）自動延用至 ${filledCount} 個月份`);
+  }
+}
+
+function moveItemDirectly(draggedId, targetId) {
+  if (!draggedId || !targetId || draggedId === targetId) return;
+  const fromIdx = state.items.findIndex(it => it.id === draggedId);
+  const toIdx = state.items.findIndex(it => it.id === targetId);
+  if (fromIdx === -1 || toIdx === -1) return;
+  if (state.items[fromIdx].type !== state.items[toIdx].type) {
+    showToast("不同性質的項目（薪資項／純記錄／戶頭異動）各自獨立分區，只能在同性質項目之間調整順序喔！");
+    return;
+  }
+  const [moved] = state.items.splice(fromIdx, 1);
+  state.items.splice(toIdx, 0, moved);
+  saveState();
+  renderSalaryTable();
+  renderConfigLists();
+  showToast(`已調整「${moved.label}」的顯示順序`);
+}
+
+function getItemLatestOrSumStats(itemId) {
+  let filledCount = 0;
+  let sum = 0;
+  let hasNeg = false;
+  let hasPos = false;
+  state.months.forEach(m => {
+    const v = state.values[m] ? state.values[m][itemId] : null;
+    if (v !== null && v !== undefined && v !== "" && !Number.isNaN(Number(v))) {
+      const n = Number(v);
+      filledCount++;
+      sum += n;
+      if (n < 0) hasNeg = true;
+      if (n > 0) hasPos = true;
+    }
+  });
+  return { filledCount, sum, hasNeg, hasPos };
+}
+
+function isDeductionItem(item) {
+  const stats = getItemLatestOrSumStats(item.id);
+  if (stats.hasNeg && !stats.hasPos) return true;
+  if (stats.sum < 0) return true;
+  if (item.defaultVal !== null && item.defaultVal !== undefined && Number(item.defaultVal) < 0) return true;
+  if (/應扣|扣款|勞保|健保|員工購物|卡費|提領/.test(item.label)) return true;
+  return false;
+}
+
+function autoSortItems(mode) {
+  const typeOrder = { salary: 1, memo: 2, account: 3 };
+  const corePriority = { base: 1, overtime: 2, bonus: 3, insurance: 4, staffShop: 5 };
+
+  state.items.sort((a, b) => {
+    if (typeOrder[a.type] !== typeOrder[b.type]) {
+      return typeOrder[a.type] - typeOrder[b.type];
+    }
+    if (mode === "standard") {
+      const aDed = isDeductionItem(a) ? 1 : 0;
+      const bDed = isDeductionItem(b) ? 1 : 0;
+      if (aDed !== bDed) return aDed - bDed;
+      const aP = corePriority[a.id] || 50;
+      const bP = corePriority[b.id] || 50;
+      if (aP !== bP) return aP - bP;
+      return a.label.localeCompare(b.label, "zh-Hant");
+    }
+    if (mode === "amount_desc") {
+      const aSum = getItemLatestOrSumStats(a.id).sum;
+      const bSum = getItemLatestOrSumStats(b.id).sum;
+      if (bSum !== aSum) return bSum - aSum;
+      return a.label.localeCompare(b.label, "zh-Hant");
+    }
+    if (mode === "filled_first") {
+      const aCnt = getItemLatestOrSumStats(a.id).filledCount;
+      const bCnt = getItemLatestOrSumStats(b.id).filledCount;
+      if (bCnt !== aCnt) return bCnt - aCnt;
+      const aDed = isDeductionItem(a) ? 1 : 0;
+      const bDed = isDeductionItem(b) ? 1 : 0;
+      return aDed - bDed;
+    }
+    if (mode === "name_asc") {
+      return a.label.localeCompare(b.label, "zh-Hant");
+    }
+    return 0;
+  });
+
+  saveState();
+  renderSalaryTable();
+  renderConfigLists();
+  const modeNames = {
+    standard: "標準排序（加項在上、扣項在下）",
+    amount_desc: "依金額由大到小排序",
+    filled_first: "已填寫數據項目優先排序",
+    name_asc: "依項目名稱排序"
+  };
+  showToast(`已套用「${modeNames[mode] || "自動排序"}」`);
+}
+
+function applyPrivacyClass() {
+  document.body.classList.remove("privacy-dots", "privacy-blur");
+  if (state.privacyHidden) {
+    document.body.classList.add(state.privacyMode === "blur" ? "privacy-blur" : "privacy-dots");
+  }
+  const btn = document.getElementById("togglePrivacyBtn");
+  if (state.privacyHidden) {
+    btn.textContent = "🔒 數字已隱藏（按 H 切換）";
+    btn.classList.add("active-privacy");
+  } else {
+    btn.textContent = "👁️ 數字已顯示（按 H 隱藏）";
+    btn.classList.remove("active-privacy");
+  }
+  document.getElementById("privacyModeSelect").value = state.privacyMode;
+  document.getElementById("appTitleInput").value = state.appTitle;
+  updateDefaultsBadges();
+}
+
+function populateSelectors() {
+  const targetMonthSel = document.getElementById("targetMonthSelect");
+  const prevTarget = targetMonthSel.value;
+  targetMonthSel.innerHTML = "";
+  state.months.forEach(m => {
+    const opt1 = document.createElement("option");
+    opt1.value = m;
+    opt1.textContent = `只算 ${m}`;
+    targetMonthSel.appendChild(opt1);
+  });
+  if (state.months.includes(prevTarget)) targetMonthSel.value = prevTarget;
+}
+
+function makeInputCell(month, key) {
+  const td = document.createElement("td");
+  td.className = "num-cell";
+  if (!state.values[month]) state.values[month] = {};
+  const val = state.values[month][key];
+  const isAuto = !!(state.autoFilledCells[month] && state.autoFilledCells[month][key]);
+
+  const input = document.createElement("input");
+  input.type = "number";
+  input.inputMode = "decimal";
+  input.className = "num-input" + (Number(val) < 0 ? " neg" : "") + (isAuto ? " auto-filled" : "");
+  input.value = (val === null || val === undefined) ? "" : val;
+  input.placeholder = "—";
+  if (isAuto) input.title = "由首次輸入自動延用的預設值（可直接修改）";
+
+  input.addEventListener("input", () => {
+    const v = input.value.trim() === "" ? null : Number(input.value);
+    state.values[month][key] = v;
+    if (state.autoFilledCells[month]) {
+      state.autoFilledCells[month][key] = false;
+    }
+    input.classList.remove("auto-filled");
+    input.classList.toggle("neg", v !== null && v < 0);
+    saveState();
+  });
+
+  input.addEventListener("change", () => {
+    const v = input.value.trim() === "" ? null : Number(input.value);
+    if ((key === "base" || key === "insurance") && v !== null && !Number.isNaN(v)) {
+      propagateAutoDefault(key, v, month);
+      updateDefaultsBadges();
+      saveState();
+      renderSalaryTable();
+    }
+  });
+
+  td.appendChild(input);
+  return td;
+}
+
+function buildStaticItemRow(item, badgeHtml) {
+  const tr = document.createElement("tr");
+  const td = document.createElement("td");
+  td.innerHTML = `
+    <div class="item-cell-inner">
+      <span>${item.label}</span>
+      ${badgeHtml}
+    </div>
+  `;
+  tr.appendChild(td);
+  state.months.forEach(m => tr.appendChild(makeInputCell(m, item.id)));
+  return tr;
+}
+
+function renderSalaryTable() {
+  populateSelectors();
+  updateDefaultsBadges();
+  const thead = document.getElementById("salaryHead");
+  const tbody = document.getElementById("salaryBody");
+
+  thead.innerHTML = `<tr><th>項目</th>${state.months.map(m => {
+    const isDone = state.computed[m] && state.computed[m].calculated;
+    const badge = isDone
+      ? `<div class="status-pill status-done">已計算</div>`
+      : `<div class="status-pill status-wait">待輸入/未算</div>`;
+    return `<th><div>${m}</div>${badge}</th>`;
+  }).join("")}</tr>`;
+  tbody.innerHTML = "";
+
+  // 1. Carry-over row
+  const carryTr = document.createElement("tr");
+  carryTr.innerHTML = `<td><div class="item-cell-inner"><span>承上月</span><span class="badge badge-account">戶頭起始</span></div></td>`;
+  state.months.forEach(m => carryTr.appendChild(makeInputCell(m, "carryOver")));
+  tbody.appendChild(carryTr);
+
+  // 2. Salary items
+  const salaryItems = state.items.filter(it => it.type === "salary");
+  salaryItems.forEach(item => {
+    const autoTag = (item.id === "base" || item.id === "insurance")
+      ? `<span class="badge badge-salary">自動延用</span>`
+      : `<span class="badge badge-salary">薪資項</span>`;
+    tbody.appendChild(buildStaticItemRow(item, autoTag));
+  });
+
+  // 3. Actual Pay row
+  const payTr = document.createElement("tr");
+  payTr.className = "highlight-row";
+  payTr.innerHTML = `<td>實際領取金額</td>`;
+  state.months.forEach(m => {
+    const td = document.createElement("td");
+    td.className = "num-cell";
+    const comp = state.computed[m];
+    if (comp && comp.calculated && comp.actualPay !== null && comp.actualPay !== undefined) {
+      td.innerHTML = renderSecretSpan(fmtInt(comp.actualPay), Number(comp.actualPay) < 0);
+    }
+    payTr.appendChild(td);
+  });
+  tbody.appendChild(payTr);
+
+  // 4. Memo items
+  const memoItems = state.items.filter(it => it.type === "memo");
+  memoItems.forEach(item => {
+    tbody.appendChild(buildStaticItemRow(item, `<span class="badge badge-memo">純記錄</span>`));
+  });
+
+  // 5. Account movement items
+  const accItems = state.items.filter(it => it.type === "account");
+  accItems.forEach(item => {
+    tbody.appendChild(buildStaticItemRow(item, `<span class="badge badge-account">戶頭異動</span>`));
+  });
+
+  // 6. Account Balance row
+  const balTr = document.createElement("tr");
+  balTr.className = "highlight-row";
+  balTr.innerHTML = `<td>戶頭結餘</td>`;
+  state.months.forEach(m => {
+    const td = document.createElement("td");
+    td.className = "num-cell";
+    const comp = state.computed[m];
+    if (comp && comp.calculated && comp.balance !== null && comp.balance !== undefined) {
+      td.innerHTML = renderSecretSpan(fmtInt(comp.balance), Number(comp.balance) < 0);
+    }
+    balTr.appendChild(td);
+  });
+  tbody.appendChild(balTr);
+
+  // 7. Per-column Run Calculation action row
+  const actTr = document.createElement("tr");
+  actTr.className = "action-row";
+  actTr.innerHTML = `<td style="color:var(--muted); font-size:0.84rem;">單月結算操作</td>`;
+  state.months.forEach(m => {
+    const td = document.createElement("td");
+    td.style.textAlign = "center";
+    const runBtn = document.createElement("button");
+    runBtn.type = "button";
+    runBtn.className = "col-run-btn";
+    runBtn.textContent = "▶ 計算本月";
+    runBtn.addEventListener("click", () => {
+      calculateSingleMonth(m, true);
+    });
+    td.appendChild(runBtn);
+
+    if (state.computed[m] && state.computed[m].calculated) {
+      const clearBtn = document.createElement("button");
+      clearBtn.type = "button";
+      clearBtn.className = "col-clear-btn";
+      clearBtn.textContent = "清除結果";
+      clearBtn.addEventListener("click", () => {
+        state.computed[m] = { calculated: false, actualPay: null, balance: null };
+        saveState();
+        renderSalaryTable();
+        showToast(`已清除「${m}」的計算結果`);
+      });
+      td.appendChild(document.createElement("br"));
+      td.appendChild(clearBtn);
+    }
+    actTr.appendChild(td);
+  });
+  tbody.appendChild(actTr);
+
+  tbody.querySelectorAll(".secret").forEach(el => {
+    el.addEventListener("click", (e) => {
+      e.stopPropagation();
+      el.classList.toggle("peek");
+    });
+  });
+}
+
+function monthHasAnyData(monthName) {
+  const vals = state.values[monthName] || {};
+  const hasCarry = vals.carryOver !== null && vals.carryOver !== undefined && vals.carryOver !== "";
+  if (hasCarry) return true;
+  return state.items.some(it => {
+    const v = vals[it.id];
+    if (v === null || v === undefined || v === "") return false;
+    const isAuto = !!(state.autoFilledCells[monthName] && state.autoFilledCells[monthName][it.id]);
+    if (isAuto) return false;
+    return true;
+  });
+}
+
+function calculateSingleMonth(monthName, notify = false) {
+  const idx = state.months.indexOf(monthName);
+  if (idx === -1) return;
+  if (!state.values[monthName]) state.values[monthName] = {};
+  if (!state.computed[monthName]) state.computed[monthName] = { calculated: false, actualPay: null, balance: null };
+
+  const vals = state.values[monthName];
+
+  if (idx > 0 && (vals.carryOver === null || vals.carryOver === undefined || vals.carryOver === "")) {
+    const prevM = state.months[idx - 1];
+    const prevComp = state.computed[prevM];
+    if (prevComp && prevComp.calculated && prevComp.balance !== null && prevComp.balance !== undefined) {
+      vals.carryOver = prevComp.balance;
+    }
+  }
+
+  let pay = 0;
+  let hasSalaryInput = false;
+  state.items.filter(it => it.type === "salary").forEach(it => {
+    if (vals[it.id] !== null && vals[it.id] !== undefined && vals[it.id] !== "") {
+      hasSalaryInput = true;
+    }
+    pay += Number(vals[it.id]) || 0;
+  });
+
+  let accDelta = 0;
+  let hasAccInput = false;
+  state.items.filter(it => it.type === "account").forEach(it => {
+    if (vals[it.id] !== null && vals[it.id] !== undefined && vals[it.id] !== "") {
+      hasAccInput = true;
+    }
+    accDelta += Number(vals[it.id]) || 0;
+  });
+
+  state.computed[monthName].calculated = true;
+  state.computed[monthName].actualPay = hasSalaryInput ? pay : null;
+
+  const hasCarry = vals.carryOver !== null && vals.carryOver !== undefined && vals.carryOver !== "";
+  if (hasCarry || (hasSalaryInput && hasAccInput)) {
+    state.computed[monthName].balance = (Number(vals.carryOver) || 0) + (hasSalaryInput ? pay : 0) + accDelta;
+  } else {
+    state.computed[monthName].balance = null;
+  }
+
+  saveState();
+  renderSalaryTable();
+  if (notify) {
+    showToast(`已完成「${monthName}」計算！${state.privacyHidden ? "（目前為隱藏模式，點眼睛按鈕或數字可查看）" : ""}`);
+  }
+}
+
+function runAllFilledMonths() {
+  let count = 0;
+  state.months.forEach(m => {
+    const already = state.computed[m] && state.computed[m].calculated;
+    if (already || monthHasAnyData(m)) {
+      calculateSingleMonth(m, false);
+      count++;
+    }
+  });
+  if (count === 0) {
+    showToast("目前還沒有輸入任何月份數據喔！");
+  } else {
+    showToast(`已完成 ${count} 個已填數據月份的計算！`);
+  }
+}
+
+let draggedConfigItemId = null;
+
+function renderConfigLists() {
+  const monthList = document.getElementById("monthList");
+  monthList.innerHTML = "";
+  state.months.forEach((m, idx) => {
+    const div = document.createElement("div");
+    div.className = "list-chip";
+    div.innerHTML = `
+      <span><strong>${m}</strong></span>
+      <button type="button" class="danger-btn" data-del-month="${idx}">移除</button>
+    `;
+    monthList.appendChild(div);
+  });
+  monthList.querySelectorAll("button[data-del-month]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (state.months.length <= 1) {
+        alert("至少需保留一個月份");
+        return;
+      }
+      const idx = Number(btn.getAttribute("data-del-month"));
+      const mName = state.months[idx];
+      state.months.splice(idx, 1);
+      delete state.values[mName];
+      delete state.computed[mName];
+      delete state.autoFilledCells[mName];
+      saveState();
+      renderConfigLists();
+      renderSalaryTable();
+    });
+  });
+
+  const itemList = document.getElementById("itemList");
+  itemList.innerHTML = "";
+  const typeLabelMap = {
+    salary: { text: "薪資項", cls: "badge-salary" },
+    memo: { text: "純記錄", cls: "badge-memo" },
+    account: { text: "戶頭異動", cls: "badge-account" }
+  };
+
+  state.items.forEach((it, idx) => {
+    const info = typeLabelMap[it.type] || typeLabelMap.salary;
+    const defText = (it.defaultVal !== null && it.defaultVal !== undefined) ? `（預設: ${it.defaultVal}）` : "";
+
+    const div = document.createElement("div");
+    div.className = "list-chip";
+    div.draggable = true;
+    div.dataset.itemId = it.id;
+
+    div.innerHTML = `
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span class="drag-handle" title="按住拖曳調整順序">⋮⋮</span>
+        <span><strong>${it.label}</strong></span>
+        <span class="badge ${info.cls}">${info.text}</span>
+        <span style="font-size:0.78rem; color:var(--muted);">${defText}</span>
+      </div>
+      <button type="button" class="danger-btn" data-del-item="${idx}">刪除</button>
+    `;
+
+    div.addEventListener("dragstart", (e) => {
+      draggedConfigItemId = it.id;
+      div.classList.add("dragging");
+      e.dataTransfer.effectAllowed = "move";
+    });
+    div.addEventListener("dragend", () => {
+      draggedConfigItemId = null;
+      document.querySelectorAll(".list-chip.dragging, .list-chip.drag-over").forEach(el => {
+        el.classList.remove("dragging", "drag-over");
+      });
+    });
+    div.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      if (draggedConfigItemId && draggedConfigItemId !== it.id) {
+        div.classList.add("drag-over");
+      }
+    });
+    div.addEventListener("dragleave", () => {
+      div.classList.remove("drag-over");
+    });
+    div.addEventListener("drop", (e) => {
+      e.preventDefault();
+      div.classList.remove("drag-over");
+      if (draggedConfigItemId && draggedConfigItemId !== it.id) {
+        moveItemDirectly(draggedConfigItemId, it.id);
+      }
+    });
+
+    itemList.appendChild(div);
+  });
+
+  itemList.querySelectorAll("button[data-del-item]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.getAttribute("data-del-item"));
+      const removed = state.items.splice(idx, 1)[0];
+      state.months.forEach(m => {
+        if (state.values[m]) delete state.values[m][removed.id];
+      });
+      saveState();
+      renderConfigLists();
+      renderSalaryTable();
+    });
+  });
+}
+
+// Event Listeners
+document.getElementById("appTitleInput").addEventListener("change", (e) => {
+  state.appTitle = e.target.value.trim() || "個人薪資與帳務模板（1-12月）";
+  document.title = state.appTitle;
+  saveState();
+});
+
+document.getElementById("togglePrivacyBtn").addEventListener("click", () => {
+  state.privacyHidden = !state.privacyHidden;
+  document.querySelectorAll(".secret.peek").forEach(el => el.classList.remove("peek"));
+  saveState();
+  applyPrivacyClass();
+});
+
+document.getElementById("privacyModeSelect").addEventListener("change", (e) => {
+  state.privacyMode = e.target.value;
+  saveState();
+  applyPrivacyClass();
+});
+
+document.getElementById("runAllFilledBtn").addEventListener("click", runAllFilledMonths);
+
+document.getElementById("calcSelectedBtn").addEventListener("click", () => {
+  const m = document.getElementById("targetMonthSelect").value;
+  calculateSingleMonth(m, true);
+});
+
+document.getElementById("autoSortBtn").addEventListener("click", () => {
+  const mode = document.getElementById("autoSortSelect").value;
+  autoSortItems(mode);
+});
+
+document.getElementById("reapplyDefaultsBtn").addEventListener("click", () => {
+  let updated = 0;
+  ["base", "insurance"].forEach(k => {
+    const val = state.autoDefaults[k];
+    if (val !== null && val !== undefined) {
+      state.months.forEach(m => {
+        if (!state.values[m]) state.values[m] = {};
+        if (!state.autoFilledCells[m]) state.autoFilledCells[m] = {};
+        const cur = state.values[m][k];
+        if (cur === null || cur === undefined || cur === "" || state.autoFilledCells[m][k]) {
+          state.values[m][k] = val;
+          state.autoFilledCells[m][k] = true;
+          updated++;
+        }
+      });
+    }
+  });
+  saveState();
+  renderSalaryTable();
+  showToast(updated > 0 ? `已重新套用預設值至 ${updated} 個月份格子` : "目前沒有可套用的預設值");
+});
+
+document.getElementById("clearDefaultsBtn").addEventListener("click", () => {
+  if (!confirm("確定要重設「底薪」與「勞保＋健保」的自動延用預設值嗎？")) return;
+  state.autoDefaults = { base: null, insurance: null };
+  ["base", "insurance"].forEach(k => {
+    state.months.forEach(m => {
+      if (state.autoFilledCells[m] && state.autoFilledCells[m][k]) {
+        state.values[m][k] = null;
+        state.autoFilledCells[m][k] = false;
+      }
+    });
+  });
+  saveState();
+  renderSalaryTable();
+  showToast("已重設預設值與自動延用格子");
+});
+
+document.getElementById("addMonthBtn").addEventListener("click", () => {
+  const name = document.getElementById("newMonthInput").value.trim();
+  if (!name) return;
+  if (state.months.includes(name)) {
+    alert("此月份已存在");
+    return;
+  }
+  state.months.push(name);
+  state.values[name] = { carryOver: null };
+  state.autoFilledCells[name] = {};
+  state.items.forEach(it => {
+    if ((it.id === "base" || it.id === "insurance") && state.autoDefaults[it.id] !== null && state.autoDefaults[it.id] !== undefined) {
+      state.values[name][it.id] = state.autoDefaults[it.id];
+      state.autoFilledCells[name][it.id] = true;
+    } else {
+      state.values[name][it.id] = (it.defaultVal !== null && it.defaultVal !== undefined) ? it.defaultVal : null;
+    }
+  });
+  state.computed[name] = { calculated: false, actualPay: null, balance: null };
+  document.getElementById("newMonthInput").value = "";
+  saveState();
+  renderConfigLists();
+  renderSalaryTable();
+  showToast(`已新增月份「${name}」`);
+});
+
+document.getElementById("addItemBtn").addEventListener("click", () => {
+  const label = document.getElementById("newItemLabelInput").value.trim();
+  const type = document.getElementById("newItemTypeSelect").value;
+  const defRaw = document.getElementById("newItemDefaultInput").value.trim();
+  const defaultVal = defRaw === "" ? null : Number(defRaw);
+  if (!label) {
+    alert("請輸入項目名稱");
+    return;
+  }
+  const id = "item_" + Date.now();
+  state.items.push({ id, label, type, defaultVal });
+  state.months.forEach(m => {
+    if (!state.values[m]) state.values[m] = {};
+    state.values[m][id] = defaultVal;
+  });
+  document.getElementById("newItemLabelInput").value = "";
+  document.getElementById("newItemDefaultInput").value = "";
+  saveState();
+  renderConfigLists();
+  renderSalaryTable();
+  showToast(`已新增項目「${label}」`);
+});
+
+document.getElementById("loadSampleBtn").addEventListener("click", () => {
+  if (confirm("載入範例數據會覆蓋目前畫面資料，確定嗎？")) {
+    state = createSampleState();
+    saveState();
+    applyPrivacyClass();
+    renderConfigLists();
+    renderSalaryTable();
+    showToast("已載入 1–12 月範例數據");
+  }
+});
+
+document.getElementById("resetBlankBtn").addEventListener("click", () => {
+  if (confirm("確定要清空為全新的 1–12 月空白模板嗎？")) {
+    state = createBlankState();
+    saveState();
+    applyPrivacyClass();
+    renderConfigLists();
+    renderSalaryTable();
+    showToast("已重設為 1–12 月空白模板");
+  }
+});
+
+document.getElementById("exportJsonBtn").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${state.appTitle || "salary_template_12m"}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+document.getElementById("importJsonBtn").addEventListener("click", () => {
+  document.getElementById("importFileInput").click();
+});
+
+document.getElementById("importFileInput").addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      const base = createBlankState();
+      state = {
+        ...base,
+        ...parsed,
+        autoDefaults: { ...base.autoDefaults, ...(parsed.autoDefaults || {}) },
+        autoFilledCells: parsed.autoFilledCells || {}
+      };
+      saveState();
+      applyPrivacyClass();
+      renderConfigLists();
+      renderSalaryTable();
+      showToast("匯入成功！");
+    } catch {
+      alert("檔案格式錯誤，請選擇正確的備份 JSON 檔");
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = "";
+});
+
+function switchTab(tab) {
+  document.getElementById("tabSalaryBtn").classList.toggle("active", tab === "salary");
+  document.getElementById("tabConfigBtn").classList.toggle("active", tab === "config");
+  document.getElementById("salarySection").classList.toggle("hidden", tab !== "salary");
+  document.getElementById("configSection").classList.toggle("hidden", tab !== "config");
+}
+
+document.getElementById("tabSalaryBtn").addEventListener("click", () => switchTab("salary"));
+document.getElementById("tabConfigBtn").addEventListener("click", () => switchTab("config"));
+
+document.addEventListener("keydown", (e) => {
+  if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+  if (e.key.toLowerCase() === "h") {
+    state.privacyHidden = !state.privacyHidden;
+    saveState();
+    applyPrivacyClass();
+  }
+});
+
+document.addEventListener("wheel", (e) => {
+  if (document.activeElement && document.activeElement.type === "number") {
+    document.activeElement.blur();
+  }
+}, { passive: true });
+
+applyPrivacyClass();
+renderConfigLists();
+renderSalaryTable();
+</script>
+</body>
+</html>
