@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="薪資與帳務 (1-12月)">
-<title>個人薪資與帳務管理模板（1-12月）</title>
+<meta name="apple-mobile-web-app-title" content="好好記帳存大錢">
+<title>好好記帳存大錢</title>
 <style>
   :root {
     --bg: #f2f5f9;
@@ -545,7 +545,7 @@
 <body class="privacy-dots">
 <header>
   <div class="header-top">
-    <input id="appTitleInput" class="title-edit" type="text" value="個人薪資與帳務模板（1-12月）" aria-label="自訂標題">
+    <input id="appTitleInput" class="title-edit" type="text" value="好好記帳存大錢" aria-label="自訂標題">
     <button id="togglePrivacyBtn" class="active-privacy" type="button">🔒 已隱藏</button>
   </div>
   <div class="header-sub">iPhone 單月聚焦版 • 支援單月／全月切換與自動儲存</div>
@@ -769,7 +769,7 @@ function createBlankState() {
   ];
   const { values, computed } = buildEmptyValuesAndComputed(months, items);
   return {
-    appTitle: "個人薪資與帳務模板（1-12月）",
+    appTitle: "好好記帳存大錢",
     privacyHidden: true,
     privacyMode: "dots",
     viewMode: "single",
@@ -785,7 +785,7 @@ function createBlankState() {
 
 function createSampleState() {
   const s = createBlankState();
-  s.appTitle = "個人薪資與帳務模板（1-12月範例）";
+  s.appTitle = "好好記帳存大錢（範例）";
   s.autoDefaults = { base: 36000, insurance: -1228 };
   s.values["1月"] = { carryOver: 2424, base: 36000, overtime: 1200, bonus: 0, insurance: -1228, card1: -8000, withdraw: -15000 };
   s.values["2月"] = { carryOver: null, base: 36000, overtime: 800, bonus: 0, insurance: -1228, card1: -5000, withdraw: -15000 };
@@ -1288,7 +1288,7 @@ function renderAllViews() {
 
 // Event Listeners
 document.getElementById("appTitleInput").addEventListener("change", (e) => {
-  state.appTitle = e.target.value.trim() || "個人薪資與帳務模板（1-12月）";
+  state.appTitle = e.target.value.trim() || "好好記帳存大錢";
   document.title = state.appTitle;
   saveState();
 });
