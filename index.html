@@ -133,7 +133,7 @@
     color: var(--ink);
     padding: 8px 10px;
     border-radius: 10px;
-    font-size: 16px; /* 防止 iOS 輸入時自動放大畫面 */
+    font-size: 16px;
     min-height: 38px;
   }
   select.compact-select {
@@ -184,7 +184,7 @@
     margin-bottom: 12px;
   }
 
-  /* Month Selector Strip (Single Month Focus) */
+  /* Month Selector Strip */
   .month-switcher-card {
     background: #ffffff;
     border: 1px solid var(--line);
@@ -259,7 +259,7 @@
     background: #86efac;
   }
 
-  /* Summary Cards for Single Month */
+  /* Summary Cards */
   .summary-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -306,7 +306,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
     padding: 9px 10px;
     background: #f8fafc;
     border: 1px solid var(--line);
@@ -343,12 +343,41 @@
   .badge-account { background: #e0f2fe; color: #075985; }
   .badge-auto { background: #fef9c3; color: #854d0e; }
 
+  /* Sign Toggle + Input Wrapper */
+  .num-control-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .sign-toggle-btn {
+    width: 34px;
+    min-width: 34px;
+    height: 38px;
+    min-height: 38px;
+    padding: 0;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #cbd5e1;
+    background: #f1f5f9;
+    color: #166534;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .sign-toggle-btn.is-neg {
+    background: #fee2e2;
+    border-color: #fca5a5;
+    color: var(--danger);
+  }
   .mobile-num-input {
-    width: 126px;
+    width: 108px;
     text-align: right;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
-    padding: 8px 10px;
+    padding: 8px 8px;
   }
   .mobile-num-input.neg { color: var(--danger); }
   .mobile-num-input.auto-filled {
@@ -400,7 +429,7 @@
   table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 780px;
+    min-width: 960px;
   }
   th, td {
     border-bottom: 1px solid var(--line);
@@ -412,7 +441,7 @@
     color: #fff;
     font-size: 0.78rem;
     text-align: center;
-    min-width: 84px;
+    min-width: 106px;
   }
   th:first-child, td:first-child {
     text-align: left;
@@ -431,11 +460,33 @@
     font-weight: 700;
     color: var(--brand);
   }
+  .tbl-sign-btn {
+    width: 26px;
+    min-width: 26px;
+    height: 32px;
+    min-height: 32px;
+    padding: 0;
+    border-radius: 7px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #cbd5e1;
+    background: #f1f5f9;
+    color: #166534;
+  }
+  .tbl-sign-btn.is-neg {
+    background: #fee2e2;
+    border-color: #fca5a5;
+    color: var(--danger);
+  }
   .tbl-input {
-    width: 78px;
-    padding: 5px;
+    width: 68px;
+    padding: 4px;
     font-size: 15px;
-    text-align: center;
+    min-height: 32px;
+    text-align: right;
     font-variant-numeric: tabular-nums;
   }
   .tbl-input.neg { color: var(--danger); }
@@ -568,7 +619,6 @@
 
   <!-- Tab 1 -->
   <section id="salarySection">
-    <!-- 月份顯示模式與單月選擇器 -->
     <div class="month-switcher-card">
       <div class="view-mode-row">
         <div class="seg-group" role="group" aria-label="月份顯示模式">
@@ -580,7 +630,6 @@
       <div id="monthPills" class="month-pills"></div>
     </div>
 
-    <!-- 計算與排序工具列 -->
     <div class="card">
       <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
         <button id="calcCurrentMonthBtn" class="run-btn" type="button" style="flex:1;">▶ 計算所選月份</button>
@@ -609,7 +658,7 @@
       </div>
     </div>
 
-    <!-- 單月焦點卡片檢視（預設適合 iPhone） -->
+    <!-- 單月焦點卡片檢視 -->
     <div id="singleMonthView" class="card">
       <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
         <strong id="activeMonthHeading" style="font-size:1.05rem; color:var(--brand);">1月 帳務明細</strong>
@@ -630,8 +679,8 @@
       <div id="singleMonthFormRows"></div>
 
       <p class="hint">
-        • 點擊「實際領取金額」或「戶頭結餘」數字可單格顯示／隱藏；按右上角「🔒 已隱藏」可一鍵切換全畫面防窺。<br>
-        • 若想一次看 1–12 月橫向總覽，可切換上方<strong>「全部月份表格」</strong>。
+        • 點擊數字框左側的 <strong>「＋ / －」按鈕</strong> 即可直接切換正數（加項）與負數（扣項／支出）。<br>
+        • 點擊「實際領取金額」或「戶頭結餘」數字可單格顯示／隱藏；按右上角「🔒 已隱藏」可一鍵切換全畫面防窺。
       </p>
     </div>
 
@@ -671,7 +720,10 @@
           <option value="memo">純記錄項目（不計入實領與結餘）</option>
           <option value="account">戶頭異動（計入「戶頭結餘」）</option>
         </select>
-        <input id="newItemDefaultInput" type="number" inputmode="decimal" placeholder="未來新增月份的預設值（選填，如 30000 或 -1200）">
+        <div class="num-control-group" style="width:100%;">
+          <button id="newItemDefSignBtn" type="button" class="sign-toggle-btn" title="切換正負號">＋</button>
+          <input id="newItemDefaultInput" type="number" inputmode="decimal" placeholder="未來新增月份的預設金額（選填）" style="flex:1; min-width:0;">
+        </div>
         <button id="addItemBtn" class="primary" type="button">新增項目</button>
       </div>
       <div id="itemList" class="list-chip-wrap"></div>
@@ -905,11 +957,12 @@ function getItemStats(itemId) {
 }
 
 function isDeductionItem(item) {
+  if (!item) return false;
   const stats = getItemStats(item.id);
   if (stats.hasNeg && !stats.hasPos) return true;
   if (stats.sum < 0) return true;
   if (item.defaultVal !== null && item.defaultVal !== undefined && Number(item.defaultVal) < 0) return true;
-  return /應扣|扣款|勞保|健保|卡費|提領/.test(item.label);
+  return /應扣|扣款|勞保|健保|卡費|提領|支出|費用/.test(item.label);
 }
 
 function autoSortItems(mode) {
@@ -998,37 +1051,97 @@ function renderMonthSwitcher() {
   });
 }
 
-function createBoundNumberInput(month, key, extraClass = "", onAfterChange = null) {
+function createBoundNumberControl(month, key, inputClass = "mobile-num-input", signBtnClass = "sign-toggle-btn", onAfterChange = null) {
   if (!state.values[month]) state.values[month] = {};
   const val = state.values[month][key];
   const isAuto = !!(state.autoFilledCells[month] && state.autoFilledCells[month][key]);
+  const itemObj = state.items.find(it => it.id === key);
+
+  // Determine initial sign: if value is negative -> negative; if empty & item is known deduction -> preset negative sign
+  let isNegative = false;
+  if (val !== null && val !== undefined && val !== "") {
+    isNegative = Number(val) < 0;
+  } else if (isDeductionItem(itemObj)) {
+    isNegative = true;
+  }
+
+  const wrap = document.createElement("div");
+  wrap.className = "num-control-group";
+
+  const signBtn = document.createElement("button");
+  signBtn.type = "button";
+  signBtn.className = signBtnClass;
+  signBtn.setAttribute("aria-label", "切換正負號");
 
   const input = document.createElement("input");
   input.type = "number";
   input.inputMode = "decimal";
-  input.className = `${extraClass} ${Number(val) < 0 ? "neg" : ""} ${isAuto ? "auto-filled" : ""}`.trim();
-  input.value = (val === null || val === undefined) ? "" : val;
-  input.placeholder = "—";
+  input.step = "any";
+  input.className = `${inputClass} ${isAuto ? "auto-filled" : ""}`.trim();
+  input.placeholder = "0";
 
-  input.addEventListener("input", () => {
-    const v = input.value.trim() === "" ? null : Number(input.value);
-    state.values[month][key] = v;
+  // Display absolute magnitude inside input so iOS numeric keypad works cleanly
+  if (val !== null && val !== undefined && val !== "" && !Number.isNaN(Number(val))) {
+    input.value = Math.abs(Number(val));
+  } else {
+    input.value = "";
+  }
+
+  const syncVisuals = () => {
+    signBtn.textContent = isNegative ? "－" : "＋";
+    signBtn.classList.toggle("is-neg", isNegative);
+    input.classList.toggle("neg", isNegative);
+  };
+  syncVisuals();
+
+  const commitValue = (triggerPropagate = false) => {
+    const rawStr = input.value.trim();
+    if (rawStr === "") {
+      state.values[month][key] = null;
+      if (state.autoFilledCells[month]) state.autoFilledCells[month][key] = false;
+      input.classList.remove("auto-filled");
+      saveState();
+      return;
+    }
+    let num = Number(rawStr);
+    if (Number.isNaN(num)) return;
+    // If user typed a '-' directly on a device that allows it, respect it
+    if (num < 0) {
+      isNegative = true;
+      num = Math.abs(num);
+      input.value = num;
+      syncVisuals();
+    }
+    const signedVal = num === 0 ? 0 : (isNegative ? -num : num);
+    state.values[month][key] = signedVal;
     if (state.autoFilledCells[month]) state.autoFilledCells[month][key] = false;
     input.classList.remove("auto-filled");
-    input.classList.toggle("neg", v !== null && v < 0);
     saveState();
-  });
 
-  input.addEventListener("change", () => {
-    const v = input.value.trim() === "" ? null : Number(input.value);
-    if ((key === "base" || key === "insurance") && v !== null && !Number.isNaN(v)) {
-      propagateAutoDefault(key, v, month);
+    if (triggerPropagate && (key === "base" || key === "insurance")) {
+      propagateAutoDefault(key, signedVal, month);
       saveState();
       if (onAfterChange) onAfterChange();
     }
+  };
+
+  signBtn.addEventListener("click", () => {
+    isNegative = !isNegative;
+    syncVisuals();
+    commitValue(true);
   });
 
-  return input;
+  input.addEventListener("input", () => {
+    commitValue(false);
+  });
+
+  input.addEventListener("change", () => {
+    commitValue(true);
+  });
+
+  wrap.appendChild(signBtn);
+  wrap.appendChild(input);
+  return wrap;
 }
 
 function renderSingleMonthView() {
@@ -1067,9 +1180,9 @@ function renderSingleMonthView() {
     const left = document.createElement("div");
     left.className = "mobile-row-left";
     left.innerHTML = `<span class="mobile-row-label">${label}</span><div class="badge-row">${badgesHtml}</div>`;
-    const input = createBoundNumberInput(m, key, "mobile-num-input", renderAllViews);
+    const control = createBoundNumberControl(m, key, "mobile-num-input", "sign-toggle-btn", renderAllViews);
     row.appendChild(left);
-    row.appendChild(input);
+    row.appendChild(control);
     container.appendChild(row);
   };
 
@@ -1124,7 +1237,7 @@ function renderAllMonthsTable() {
       const td = document.createElement("td");
       td.style.textAlign = "center";
       if (!highlightType) {
-        td.appendChild(createBoundNumberInput(m, key, "tbl-input", renderAllViews));
+        td.appendChild(createBoundNumberControl(m, key, "tbl-input", "tbl-sign-btn", renderAllViews));
       } else {
         const comp = state.computed[m] || {};
         const v = highlightType === "pay" ? comp.actualPay : comp.balance;
@@ -1406,11 +1519,26 @@ document.getElementById("addMonthBtn").addEventListener("click", async () => {
   showToast(`已新增「${name}」`);
 });
 
+// New Item Default Sign Toggle
+let newItemDefIsNeg = false;
+const newItemDefSignBtn = document.getElementById("newItemDefSignBtn");
+const newItemDefInput = document.getElementById("newItemDefaultInput");
+newItemDefSignBtn.addEventListener("click", () => {
+  newItemDefIsNeg = !newItemDefIsNeg;
+  newItemDefSignBtn.textContent = newItemDefIsNeg ? "－" : "＋";
+  newItemDefSignBtn.classList.toggle("is-neg", newItemDefIsNeg);
+  newItemDefInput.classList.toggle("neg", newItemDefIsNeg);
+});
+
 document.getElementById("addItemBtn").addEventListener("click", async () => {
   const label = document.getElementById("newItemLabelInput").value.trim();
   const type = document.getElementById("newItemTypeSelect").value;
-  const defRaw = document.getElementById("newItemDefaultInput").value.trim();
-  const defaultVal = defRaw === "" ? null : Number(defRaw);
+  const defRaw = newItemDefInput.value.trim();
+  let defaultVal = null;
+  if (defRaw !== "" && !Number.isNaN(Number(defRaw))) {
+    const absVal = Math.abs(Number(defRaw));
+    defaultVal = absVal === 0 ? 0 : (newItemDefIsNeg ? -absVal : absVal);
+  }
   if (!label) {
     await showAlertDialog("請輸入項目名稱");
     return;
@@ -1422,7 +1550,11 @@ document.getElementById("addItemBtn").addEventListener("click", async () => {
     state.values[m][id] = defaultVal;
   });
   document.getElementById("newItemLabelInput").value = "";
-  document.getElementById("newItemDefaultInput").value = "";
+  newItemDefInput.value = "";
+  newItemDefIsNeg = false;
+  newItemDefSignBtn.textContent = "＋";
+  newItemDefSignBtn.classList.remove("is-neg");
+  newItemDefInput.classList.remove("neg");
   saveState();
   renderAllViews();
   showToast(`已新增「${label}」`);
