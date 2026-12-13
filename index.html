@@ -163,20 +163,20 @@
     padding: 0 12px;
   }
 
-  /* 3 Tabs */
+  /* 2 Tabs Only */
   .tabs {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
     margin-bottom: 12px;
   }
   .tab-btn {
-    padding: 9px 6px;
+    padding: 10px 10px;
     border-radius: 12px;
     background: var(--card);
     border: 1px solid var(--line);
     font-weight: 700;
-    font-size: 0.8rem;
+    font-size: 0.86rem;
     text-align: center;
     min-height: 42px;
   }
@@ -437,7 +437,7 @@
     color: #166534;
   }
 
-  /* All-Months & Report Table Mode */
+  /* All-Months Table Mode */
   .table-wrap {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
@@ -512,33 +512,6 @@
     background: var(--auto-bg);
     border-color: var(--auto-border);
   }
-
-  /* Report Summary Grid */
-  .report-kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-  .report-kpi {
-    background: #f8fafc;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 10px;
-  }
-  .report-kpi-label {
-    font-size: 0.75rem;
-    color: var(--muted);
-    font-weight: 600;
-  }
-  .report-kpi-val {
-    font-size: 1.05rem;
-    font-weight: 800;
-    color: var(--brand);
-    margin-top: 3px;
-    font-variant-numeric: tabular-nums;
-  }
-  .report-kpi-val.neg { color: var(--danger); }
 
   /* Config Tab & Drag Handle Reorder (Only in Tab 3) */
   .config-box {
@@ -689,7 +662,6 @@
 <main>
   <div class="tabs">
     <button id="tabSalaryBtn" class="tab-btn active" type="button">1. 薪資與帳務</button>
-    <button id="tabReportBtn" class="tab-btn" type="button">2. 12月帳務報表</button>
     <button id="tabConfigBtn" class="tab-btn" type="button">3. 自訂項目與月份</button>
   </div>
 
@@ -763,23 +735,6 @@
     </div>
   </section>
 
-  <!-- Tab 2: 12-Month Report -->
-  <section id="reportSection" class="card hidden">
-    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
-      <strong style="font-size:1rem; color:var(--brand);">12個月帳務總覽報表</strong>
-      <span style="font-size:0.76rem; color:var(--muted);">點擊數字可單格偷看</span>
-    </div>
-
-    <div class="report-kpi-grid" id="reportKpiGrid"></div>
-
-    <div class="table-wrap">
-      <table id="reportTable">
-        <thead id="reportHead"></thead>
-        <tbody id="reportBody"></tbody>
-      </table>
-    </div>
-  </section>
-
   <!-- Tab 3: Custom Items & Months (Drag Handle Reorder Only Here) -->
   <section id="configSection" class="card hidden">
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
@@ -831,7 +786,7 @@
 <div id="toast" class="toast"></div>
 
 <script>
-const STORAGE_KEY = "haohao_jizhang_iphone_friend_v1";
+const STORAGE_KEY = "haohao_jizhang_iphone_friend_v2";
 const DEFAULT_12_MONTHS = [
   "115年10月", "115年11月", "115年12月",
   "116年1月", "116年2月", "116年3月",
@@ -927,7 +882,7 @@ let state = loadState();
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("haohao_jizhang_iphone_friend_v1");
     if (!raw) return createBlankState();
     const base = createBlankState();
     const parsed = JSON.parse(raw);
@@ -986,7 +941,6 @@ function updateDefaultsBadges() {
   }
 }
 
-// 輸入第一筆底薪或勞保費＋健保費後，自動設定為預設值並延用至後續所有月份
 function propagateAutoDefault(key, newVal, sourceMonth) {
   if (key !== "base" && key !== "insurance") return;
   if (newVal === null || newVal === undefined || Number.isNaN(Number(newVal))) return;
@@ -1288,92 +1242,6 @@ function renderAllMonthsTable() {
   });
 }
 
-function renderReportView() {
-  const kpiGrid = document.getElementById("reportKpiGrid");
-  const thead = document.getElementById("reportHead");
-  const tbody = document.getElementById("reportBody");
-
-  let totalPay = 0;
-  let calcMonthsCount = 0;
-  let latestBalance = null;
-  let latestBalanceMonth = "尚無";
-
-  state.months.forEach(m => {
-    const comp = state.computed[m];
-    if (comp && comp.calculated) {
-      calcMonthsCount++;
-      if (comp.actualPay !== null && comp.actualPay !== undefined) {
-        totalPay += Number(comp.actualPay) || 0;
-      }
-      if (comp.balance !== null && comp.balance !== undefined) {
-        latestBalance = Number(comp.balance);
-        latestBalanceMonth = m;
-      }
-    }
-  });
-
-  kpiGrid.innerHTML = `
-    <div class="report-kpi">
-      <div class="report-kpi-label">已結算月份數</div>
-      <div class="report-kpi-val">${calcMonthsCount} / ${state.months.length} 個月</div>
-    </div>
-    <div class="report-kpi">
-      <div class="report-kpi-label">累計實際領取</div>
-      <div class="report-kpi-val">${calcMonthsCount > 0 ? renderSecretSpan(fmtInt(totalPay), totalPay < 0) : "—"}</div>
-    </div>
-    <div class="report-kpi" style="grid-column: span 2;">
-      <div class="report-kpi-label">最新戶頭結餘（${latestBalanceMonth}）</div>
-      <div class="report-kpi-val">${latestBalance !== null ? renderSecretSpan(fmtInt(latestBalance), latestBalance < 0) : "—"}</div>
-    </div>
-  `;
-
-  thead.innerHTML = `<tr><th>項目</th>${state.months.map(m => `<th>${m}</th>`).join("")}</tr>`;
-  tbody.innerHTML = "";
-
-  const addReportRow = (label, getter, isHighlight = false) => {
-    const tr = document.createElement("tr");
-    if (isHighlight) tr.className = "highlight-row";
-    const td0 = document.createElement("td");
-    td0.textContent = label;
-    tr.appendChild(td0);
-
-    state.months.forEach(m => {
-      const td = document.createElement("td");
-      td.style.textAlign = "right";
-      td.style.fontVariantNumeric = "tabular-nums";
-      const val = getter(m);
-      if (val !== null && val !== undefined && val !== "" && !Number.isNaN(Number(val))) {
-        const n = Number(val);
-        td.innerHTML = renderSecretSpan(fmtInt(n), n < 0);
-      } else {
-        td.innerHTML = `<span style="color:var(--muted);">—</span>`;
-      }
-      tr.appendChild(td);
-    });
-    tbody.appendChild(tr);
-  };
-
-  addReportRow("承上月", m => state.values[m]?.carryOver);
-  state.items.filter(it => it.type === "salary").forEach(it => {
-    addReportRow(it.label, m => state.values[m]?.[it.id]);
-  });
-  addReportRow("實際領取金額", m => (state.computed[m]?.calculated ? state.computed[m].actualPay : null), true);
-  state.items.filter(it => it.type === "memo").forEach(it => {
-    addReportRow(it.label, m => state.values[m]?.[it.id]);
-  });
-  state.items.filter(it => it.type === "account").forEach(it => {
-    addReportRow(it.label, m => state.values[m]?.[it.id]);
-  });
-  addReportRow("戶頭結餘", m => (state.computed[m]?.calculated ? state.computed[m].balance : null), true);
-
-  document.querySelectorAll("#reportSection .secret").forEach(el => {
-    el.addEventListener("click", (e) => {
-      e.stopPropagation();
-      el.classList.toggle("peek");
-    });
-  });
-}
-
 function monthHasManualData(monthName) {
   const vals = state.values[monthName] || {};
   if (vals.carryOver !== null && vals.carryOver !== undefined && vals.carryOver !== "") return true;
@@ -1465,7 +1333,6 @@ function attachDragHandleReorder(containerEl, listArr, onReordered) {
     const idx = Number(chip.dataset.idx);
     const handle = chip.querySelector(".drag-handle");
 
-    // Desktop / Pointer Drag
     chip.setAttribute("draggable", "true");
     chip.addEventListener("dragstart", (e) => {
       dragFromIdx = idx;
@@ -1492,7 +1359,6 @@ function attachDragHandleReorder(containerEl, listArr, onReordered) {
       containerEl.querySelectorAll(".list-chip").forEach(el => el.classList.remove("dragging", "drag-over"));
     });
 
-    // iPhone Touch Drag on Handle
     if (handle) {
       let touchStartIdx = null;
       let currentTargetIdx = null;
@@ -1618,7 +1484,6 @@ function renderAllViews() {
   renderMonthSwitcher();
   renderSingleMonthView();
   renderAllMonthsTable();
-  renderReportView();
   renderConfigLists();
 }
 
@@ -1831,15 +1696,12 @@ document.getElementById("importFileInput").addEventListener("change", (e) => {
 
 function switchTab(tab) {
   document.getElementById("tabSalaryBtn").classList.toggle("active", tab === "salary");
-  document.getElementById("tabReportBtn").classList.toggle("active", tab === "report");
   document.getElementById("tabConfigBtn").classList.toggle("active", tab === "config");
   document.getElementById("salarySection").classList.toggle("hidden", tab !== "salary");
-  document.getElementById("reportSection").classList.toggle("hidden", tab !== "report");
   document.getElementById("configSection").classList.toggle("hidden", tab !== "config");
 }
 
 document.getElementById("tabSalaryBtn").addEventListener("click", () => switchTab("salary"));
-document.getElementById("tabReportBtn").addEventListener("click", () => switchTab("report"));
 document.getElementById("tabConfigBtn").addEventListener("click", () => switchTab("config"));
 
 document.addEventListener("keydown", (e) => {
